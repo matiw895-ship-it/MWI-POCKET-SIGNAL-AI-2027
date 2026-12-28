@@ -1,2 +1,2 @@
-# MWI-POCKET-SIGNAL-AI-2027
+ MWI-POCKET-SIGNAL-AI-2027
 Prywatna aplikacja sygnałów giełdowych
