@@ -1,0 +1,38 @@
+name: Budowanie aplikacji MWI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie projektu
+        uses: actions/checkout@v4
+
+      - name: Instalacja Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalacja Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Instalacja Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Budowanie APK
+        run: gradle assembleDebug
+
+      - name: Zapis APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MWI-POCKET-SIGNAL-AI-2027
+          path: app/build/outputs/apk/debug/*.apk
